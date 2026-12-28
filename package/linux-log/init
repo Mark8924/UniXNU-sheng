@@ -34,7 +34,7 @@ gadget
 # userdata: the partition whose uevent names it; the log is its last 8192 blocks of 4096 bytes.
 P=
 for i in $(seq 1 30); do
-    for u in /sys/class/block/*/uevent; do grep -q '^PARTNAME=userdata$' "$u" && P=$(basename $(dirname "$u")) && break; done
+    for u in /sys/class/block/*/uevent; do grep -q '^PARTNAME=unixnu$' "$u" && P=$(basename $(dirname "$u")) && break; done
     [ -n "$P" ] && break; sleep 1
 done
 if [ -n "$P" ]; then
